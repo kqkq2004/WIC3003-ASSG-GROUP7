@@ -1,0 +1,23 @@
+# Keil build outputs
+*.o
+*.d
+*.crf
+*.axf
+*.htm
+*.lnp
+*.map
+*.lst
+*.dep
+*.bak
+*.iex
+*.build_log.htm
+*.uvguix.*
+*.uvoptx.bak
+MDK-ARM/*/
+!MDK-ARM/*.uvprojx
+!MDK-ARM/startup_*.s
+!MDK-ARM/*.uvoptx
+
+# OS junk
+.DS_Store
+Thumbs.db
