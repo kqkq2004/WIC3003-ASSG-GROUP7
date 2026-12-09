@@ -10,7 +10,7 @@
       <TargetName>Option1_Group7</TargetName>
       <ToolsetNumber>0x4</ToolsetNumber>
       <ToolsetName>ARM-ADS</ToolsetName>
-      <pCCUsed>6140001::V6.14.1::ARMCLANG</pCCUsed>
+      <pCCUsed>6240000::V6.24::ARMCLANG</pCCUsed>
       <uAC6>1</uAC6>
       <TargetOption>
         <TargetCommonOption>
@@ -207,7 +207,7 @@
             <Ro2Chk>0</Ro2Chk>
             <Ro3Chk>0</Ro3Chk>
             <Ir1Chk>1</Ir1Chk>
-            <Ir2Chk>1</Ir2Chk>
+            <Ir2Chk>0</Ir2Chk>
             <Ra1Chk>0</Ra1Chk>
             <Ra2Chk>0</Ra2Chk>
             <Ra3Chk>0</Ra3Chk>
@@ -408,6 +408,51 @@
               <FileName>stm32l5xx_hal_msp.c</FileName>
               <FileType>1</FileType>
               <FilePath>../Core/Src/stm32l5xx_hal_msp.c</FilePath>
+            </File>
+            <File>
+              <FileName>app_common.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\Core\Inc\app_common.h</FilePath>
+            </File>
+            <File>
+              <FileName>sensor.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\Core\Inc\sensor.h</FilePath>
+            </File>
+            <File>
+              <FileName>sensor.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Core\Src\sensor.c</FilePath>
+            </File>
+            <File>
+              <FileName>led.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\Core\Inc\led.h</FilePath>
+            </File>
+            <File>
+              <FileName>led.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Core\Src\led.c</FilePath>
+            </File>
+            <File>
+              <FileName>actuator.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\Core\Inc\actuator.h</FilePath>
+            </File>
+            <File>
+              <FileName>actuator.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Core\Src\actuator.c</FilePath>
+            </File>
+            <File>
+              <FileName>comms.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\Core\Inc\comms.h</FilePath>
+            </File>
+            <File>
+              <FileName>comms.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Core\Src\comms.c</FilePath>
             </File>
           </Files>
         </Group>
