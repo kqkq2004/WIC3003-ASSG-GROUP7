@@ -13,10 +13,7 @@
 *.build_log.htm
 *.uvguix.*
 *.uvoptx.bak
-MDK-ARM/*/
-!MDK-ARM/*.uvprojx
-!MDK-ARM/startup_*.s
-!MDK-ARM/*.uvoptx
+**/MDK-ARM/*/
 
 # OS junk
 .DS_Store
