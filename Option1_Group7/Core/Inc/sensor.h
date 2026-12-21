@@ -7,5 +7,8 @@ void          Sensor_Init(void);           /* Run once at start-up (e.g. ADC cal
 void          Sensor_Update(void);         /* Call every loop; reads ADC using HAL_GetTick */
 uint32_t      Sensor_GetVoltage_mV(void);  /* fReturns the filtered voltage in mV */
 SensorLevel_t Sensor_GetLevel(void);       /* Returns NORMAL / WARNING / CRITICAL */
-                                           /*  hysteresis included             */
+                                           /*  hysteresis included */
+
+uint16_t      Sensor_GetPPM(void);        /* Gas level in ppm, for UART telemetry */
+uint8_t       Sensor_IsBaselineOK(void);  /* 1 = sensor gives sane readings (INIT self-test) */
 #endif /* SENSOR_H */

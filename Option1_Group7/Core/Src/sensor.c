@@ -40,3 +40,16 @@ SensorLevel_t Sensor_GetLevel(void)   /* FSM calls this to get danger level */
     /* TODO (B): add hysteresis so the level does not jump back and forth
                  when the voltage sits near a threshold */
 }
+
+uint16_t Sensor_GetPPM(void)          /* Telemetry calls this to get ppm */
+{
+    return 0U;                        /* Stub: no real value yet */
+                                      /* TODO (B): convert filtered voltage to ppm */
+}
+
+uint8_t Sensor_IsBaselineOK(void)     /* FSM calls this during INIT */
+{
+    return 1U;                        /* Stub: always say OK for now */
+                                      /* TODO (B): return 1 only when the filter has */
+                                      /* 4 samples and the reading is not stuck */
+}

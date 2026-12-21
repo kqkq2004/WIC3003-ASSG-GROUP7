@@ -11,22 +11,32 @@ void Comms_Init(void)             /* Called once by FSM_Init() */
     /* TODO (D): start receiving 1 byte with interrupt */
 }
 
-void Telemetry_Update(SystemState_t state, uint32_t mv, uint16_t fan_us)
+void Telemetry_Update(SystemState_t state, uint16_t ppm, uint8_t fan_pct, uint8_t fault)
 {
     (void)state;                  /* Avoid "unused parameter" warnings */
-    (void)mv;                     /* while this function is still empty */
-    (void)fan_us;
-    /* TODO (D): if 500 ms passed -> build string -> HAL_UART_Transmit */
+    (void)ppm;                    /* while this function is still empty */
+    (void)fan_pct;
+    (void)fault;
+    /* TODO (D): every 500 ms send: [TIME_MS, STATE, GAS_PPM, FAN_SPEED_PCT, FAULT_FLAG]\r\n */
+    /* TIME_MS = HAL_GetTick(). In CRITICAL also send an urgent warning line. */
 }
 
-uint8_t Comms_ResetReceived(void) /* FSM checks this in EMERGENCY state */
+void Comms_SendAlert(const char *msg) /* FSM calls this when the state changes */
 {
-    if (g_reset_flag)             /* Was "RESET" received? */
-    {
-        g_reset_flag = 0U;        /* Clear it, so it is only reported ONCE */
-        return 1U;                /* Yes -> tell the FSM */
-    }
-    return 0U;                    /* No RESET yet */
+    (void)msg;                    /* Avoid "unused parameter" warning for now */
+    /* TODO (D): send msg + "\r\n" over LPUART1 */
+}
+
+uint8_t Comms_ResetReceived(void) /* FSM checks this every loop */
+{
+    uint8_t got_reset;            /* Local copy of the flag */
+
+    __disable_irq();              /* Stop interrupts: UART ISR cannot change the flag now */
+    got_reset    = g_reset_flag;  /* Read the flag */
+    g_reset_flag = 0U;            /* Clear it, so it is only reported ONCE */
+    __enable_irq();               /* Turn interrupts back on */
+
+    return got_reset;             /* 1 = RESET was received, 0 = not */
 }
 
 /* HAL calls this automatically when a receive (started by Receive_IT) is done. */

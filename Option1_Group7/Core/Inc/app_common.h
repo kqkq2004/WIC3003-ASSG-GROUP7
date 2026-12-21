@@ -36,6 +36,13 @@ typedef enum
 /* Timing */
 #define TELEMETRY_PERIOD_MS    500U			// send one UART line every 500 ms
 
+/* Gas level in ppm (spec: 150 ppm = 1.0 V, 350 ppm = 2.3 V) */
+#define PPM_WARNING            150U    /* 150 ppm or more -> WARNING */
+#define PPM_CRITICAL           350U    /* more than 350 ppm -> CRITICAL */
+#define PPM_BACK_TO_NORMAL     120U    /* WARNING goes back to NORMAL only below 120 ppm */
 
+/* Power-on self-test in INIT state */
+#define INIT_SPIN_PULSE_US     1550U   /* 1.55 ms = slow crawl speed */
+#define INIT_SPIN_TIME_MS      1000U   /* spin the fan for 1 second */
 
 #endif /* APP_COMMON_H */
