@@ -85,7 +85,7 @@ Pass if `count` reaches 4 and stays there, and `sum` moves smoothly with the pot
 
 ---
 
-## Test 2: Voltage to ppm and level hysteresis (expected values; record actual results)
+## Test 2: Voltage to ppm and level hysteresis (DONE)
 
 ppm is two straight lines so the thresholds land exactly:
 0 to 1.0 V maps to 0 to 150 ppm, and 1.0 to 2.3 V maps to 150 to 350 ppm.
@@ -110,19 +110,23 @@ ppm is two straight lines so the thresholds land exactly:
 
 | Event | Expected | Actual |
 |---|---|---|
-| ppm reaches 150 | level 0 → 1 | _fill in_ |
-| ppm goes above 350 | level 1 → 2 | _fill in_ |
+| 141 ppm (below 150) | level stays 0 | 141 ppm: 0 NORMAL (pass) |
+| ppm reaches 150 | level 0 → 1 | 156 ppm: 1 WARNING (pass) |
+| 342 ppm (up to 350) | level stays 1 | 342 ppm: 1 WARNING (pass) |
+| ppm goes above 350 | level 1 → 2 | 360 ppm: 2 CRITICAL (pass) |
 
 **Then turn the pot slowly DOWN (hysteresis):**
 
 | Event | Expected | Actual |
 |---|---|---|
-| ppm falls, still above 330 | level stays 2 | _fill in_ |
-| ppm falls below 330 | level 2 → 1 | _fill in_ |
-| ppm falls, still above 120 | level stays 1 | _fill in_ |
-| ppm falls below 120 | level 1 → 0 | _fill in_ |
+| ppm falls, still above 330 | level stays 2 | 341 ppm: 2 CRITICAL (pass) |
+| ppm falls below 330 | level 2 → 1 | 328 ppm: 1 WARNING (pass) |
+| ppm falls, still above 120 | level stays 1 | 144 ppm: 1 WARNING (pass) |
+| ppm falls below 120 | level 1 → 0 | 117 ppm: 0 NORMAL (pass) |
 
 Pass if the level does not flicker near 150 or 350, and only drops back at 330 and 120.
+
+**Result: PASS.** The same zone gives a different level depending on direction: 141 ppm gave NORMAL going up, but 144 ppm gave WARNING coming down. This is hysteresis working as designed.
 
 > The 330 ppm exit from CRITICAL is a group design choice. The brief only specifies the 120 ppm rule.
 
