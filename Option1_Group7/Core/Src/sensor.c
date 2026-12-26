@@ -55,28 +55,52 @@ uint32_t Sensor_GetVoltage_mV(void)
     return (avg_raw * 3300U) / 4095U;         /* 0..4095 -> 0..3300 mV */
 }
 
-SensorLevel_t Sensor_GetLevel(void)   /* FSM calls this to get danger level */
+#define PPM_CRITICAL_EXIT  330U   /* CRITICAL drops back only below this (our choice) */
+
+static SensorLevel_t level = LEVEL_NORMAL;   /* remembers the last level */
+
+uint16_t Sensor_GetPPM(void)
 {
-    uint32_t mv = Sensor_GetVoltage_mV();  /* Get the current voltage in mV */
+    uint32_t mv = Sensor_GetVoltage_mV();
 
-    if (mv > THRESH_CRITICAL_MV)       /* Check the HIGHEST threshold first, */
-    {                                  /* otherwise 2500 mV would match WARNING */
-        return LEVEL_CRITICAL;         /* > 2.3 V -> CRITICAL */
-    }
-    if (mv >= THRESH_WARNING_MV)       /* Not critical, but >= 1.0 V? */
+    if (mv < THRESH_WARNING_MV)   /* 0 to 1.0 V maps to 0 to 150 ppm */
     {
-        return LEVEL_WARNING;          /* 1.0 V to 2.3 V -> WARNING */
+        return (uint16_t)((mv * PPM_WARNING) / THRESH_WARNING_MV);
     }
-    return LEVEL_NORMAL;               /* Anything below 1.0 V -> NORMAL */
-
-    /* TODO (B): add hysteresis so the level does not jump back and forth
-                 when the voltage sits near a threshold */
+    /* 1.0 V and above: 150 ppm at 1.0 V, rising to 350 ppm at 2.3 V */
+    return (uint16_t)(PPM_WARNING +
+           ((mv - THRESH_WARNING_MV) * (PPM_CRITICAL - PPM_WARNING)) /
+           (THRESH_CRITICAL_MV - THRESH_WARNING_MV));
 }
 
-uint16_t Sensor_GetPPM(void)          /* Telemetry calls this to get ppm */
+SensorLevel_t Sensor_GetLevel(void)
 {
-    return 0U;                        /* Stub: no real value yet */
-                                      /* TODO (B): convert filtered voltage to ppm */
+    uint16_t ppm = Sensor_GetPPM();
+
+    switch (level)
+    {
+    case LEVEL_NORMAL:
+        if (ppm > PPM_CRITICAL)       { level = LEVEL_CRITICAL; }
+        else if (ppm >= PPM_WARNING)  { level = LEVEL_WARNING; }
+        break;
+
+    case LEVEL_WARNING:
+        if (ppm > PPM_CRITICAL)            { level = LEVEL_CRITICAL; }
+        else if (ppm < PPM_BACK_TO_NORMAL) { level = LEVEL_NORMAL; }
+        break;
+
+    case LEVEL_CRITICAL:
+        if (ppm < PPM_CRITICAL_EXIT)
+        {
+            level = (ppm < PPM_BACK_TO_NORMAL) ? LEVEL_NORMAL : LEVEL_WARNING;
+        }
+        break;
+
+    default:
+        level = LEVEL_NORMAL;
+        break;
+    }
+    return level;
 }
 
 uint8_t Sensor_IsBaselineOK(void)     /* FSM calls this during INIT */
