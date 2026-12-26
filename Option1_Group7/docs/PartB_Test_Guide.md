@@ -38,15 +38,18 @@ The 3 LEDs (PC7 green, PB7 blue, PA9 red) are already on the board. No wiring is
 ```c
 /* USER CODE BEGIN Includes */
 #include "sensor.h"
+#include "led.h"
 /* USER CODE END Includes */
 
 /* USER CODE BEGIN PV */
 volatile uint16_t test_ppm;
 volatile SensorLevel_t test_level;
+volatile SystemState_t test_state = STATE_NORMAL;   /* type 0..4 in Watch to test LEDs */
 /* USER CODE END PV */
 
 /* USER CODE BEGIN 2 */
 Sensor_Init();
+LED_Init();
 /* USER CODE END 2 */
 
 /* inside while(1) */
@@ -54,6 +57,8 @@ Sensor_Init();
 Sensor_Update();
 test_ppm   = Sensor_GetPPM();
 test_level = Sensor_GetLevel();
+LED_Show(test_state);
+LED_Update();
 /* USER CODE END 3 */
 ```
 
@@ -132,16 +137,23 @@ Pass if the level does not flicker near 150 or 350, and only drops back at 330 a
 
 ---
 
-## Test 3: LEDs **(to be added)**
+## Test 3: LEDs (DONE)
 
-Expected behaviour from the brief:
+`LED_Show(state)` sets the starting LEDs when the state changes. `LED_Update()` runs every loop and flips the blinking LED using `HAL_GetTick()` (no `HAL_Delay()`).
 
-| State | LED behaviour |
-|---|---|
-| NORMAL | Green PC7 solid on |
-| WARNING | Blue PB7 blinks at 2 Hz |
-| CRITICAL | Red PA9 blinks at 5 Hz |
-| EMERGENCY | Red and Blue alternate at 4 Hz |
+**How to test without the pot:** in the Watch window, click the value of `test_state` and type a number.
+
+| Type | State | Expected | Actual |
+|---|---|---|---|
+| 0 | INIT | All LEDs off (design choice; the brief does not specify) | Pass (checked by eye) |
+| 1 | NORMAL | Green PC7 solid on | Pass (checked by eye) |
+| 2 | WARNING | Blue PB7 blinks at 2 Hz (toggle every 250 ms) | Pass (checked by eye) |
+| 3 | CRITICAL | Red PA9 blinks at 5 Hz (toggle every 100 ms) | Pass (checked by eye) |
+| 4 | EMERGENCY | Red and Blue alternate at 4 Hz (swap every 125 ms) | Pass (checked by eye) |
+
+**Optional, for stronger evidence in the report:** count the blinks over 10 seconds (about 20 for WARNING, 50 for CRITICAL, 40 swaps for EMERGENCY) or record a short video of each state.
+
+Pass if each state shows the right LED(s) at the right speed.
 
 ---
 
