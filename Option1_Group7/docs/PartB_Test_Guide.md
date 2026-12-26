@@ -45,6 +45,7 @@ The 3 LEDs (PC7 green, PB7 blue, PA9 red) are already on the board. No wiring is
 volatile uint16_t test_ppm;
 volatile SensorLevel_t test_level;
 volatile SystemState_t test_state = STATE_NORMAL;   /* type 0..4 in Watch to test LEDs */
+volatile uint8_t test_baseline;
 /* USER CODE END PV */
 
 /* USER CODE BEGIN 2 */
@@ -59,6 +60,7 @@ test_ppm   = Sensor_GetPPM();
 test_level = Sensor_GetLevel();
 LED_Show(test_state);
 LED_Update();
+test_baseline = Sensor_IsBaselineOK();
 /* USER CODE END 3 */
 ```
 
@@ -157,9 +159,26 @@ Pass if each state shows the right LED(s) at the right speed.
 
 ---
 
-## Test 4: Baseline check for INIT **(to be added)**
+## Test 4: Baseline check for INIT (DONE)
 
-`Sensor_IsBaselineOK()` should return 1 only when the filter has 4 samples and the reading is sane.
+`Sensor_IsBaselineOK()` returns 1 only when the filter has collected all 4 readings (`count` has reached 4). Before that it returns 0. Readings arrive every 100 ms, so it takes about 0.4 s after power-on.
+
+Design choice: a reading of 0 V is treated as OK, so the demo can start with the pot at the bottom. The check only confirms that the filter is full.
+
+**How to test**
+
+1. Add `test_baseline` to the Watch window.
+2. Set a breakpoint (click the grey bar) on the line `test_baseline = Sensor_IsBaselineOK();`.
+3. Press **Reset**, then **F5**.
+4. At the first stop, read `test_baseline`.
+5. Remove the breakpoint and press **F5** again.
+
+| Moment | Expected | Actual |
+|---|---|---|
+| First stop after reset | 0 (filter not full yet) | `0x00` (pass) |
+| After running on | 1, and stays 1 | `0x01` (pass) |
+
+Pass if it starts at 0 and changes to 1 once and stays there.
 
 ---
 

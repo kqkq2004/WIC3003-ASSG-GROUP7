@@ -103,9 +103,11 @@ SensorLevel_t Sensor_GetLevel(void)
     return level;
 }
 
-uint8_t Sensor_IsBaselineOK(void)     /* FSM calls this during INIT */
+uint8_t Sensor_IsBaselineOK(void)
 {
-    return 1U;                        /* Stub: always say OK for now */
-                                      /* TODO (B): return 1 only when the filter has */
-                                      /* 4 samples and the reading is not stuck */
+    if (count >= FILTER_SIZE)   /* have we collected all 4 readings yet? */
+    {
+        return 1U;              /* yes: the sensor is ready */
+    }
+    return 0U;                  /* no: still warming up */
 }
