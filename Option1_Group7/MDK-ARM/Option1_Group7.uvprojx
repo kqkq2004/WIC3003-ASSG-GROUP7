@@ -454,6 +454,16 @@
               <FileType>1</FileType>
               <FilePath>..\Core\Src\comms.c</FilePath>
             </File>
+            <File>
+              <FileName>app_fsm.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\Core\Inc\app_fsm.h</FilePath>
+            </File>
+            <File>
+              <FileName>app_fsm.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Core\Src\app_fsm.c</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
